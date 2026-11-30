@@ -12,13 +12,13 @@ namespace VetClinicSystem.Models
         public string Ad { get; set; } = string.Empty;
 
         [EmailAddress(ErrorMessage = "Mail adresi ugun degil.")]
-        public string Adress { get; set;  } = string.Empty;
+        public string Adres { get; set;  } = string.Empty;
 
         [Phone]
         public string? Telefon { get; set; }
 
         [Required]
-        public TimeSpan AcilisSaaati { get; set; } = new TimeSpan(9, 0, 0);
+        public TimeSpan AcilisSaati { get; set; } = new TimeSpan(9, 0, 0);
 
         [Required]
         public TimeSpan KapanisSaati { get; set; } = new TimeSpan(18,0, 0);

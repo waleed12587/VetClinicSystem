@@ -12,7 +12,7 @@ namespace VetClinicSystem.Models
         public string Ad { get; set; } = string.Empty;
 
         [StringLength(500)]
-        public string? aciklama { get; set; }
+        public string? Aciklama { get; set; }
 
         [Required(ErrorMessage ="Himet suresi zorunludur.")]
         [Range(10,40,ErrorMessage ="sure 10 480 dakika arasinda olmalidir.")]

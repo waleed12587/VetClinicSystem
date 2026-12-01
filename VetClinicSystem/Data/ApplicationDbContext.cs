@@ -25,6 +25,18 @@ namespace VetClinicSystem.Data
             base.OnModelCreating(builder);
 
             // Çoklu silme (Cascade Delete) çakışmalarını önlemek için ilişkileri yapılandırıyoruz
+            builder.Entity<Veteriner>()
+                .HasOne(v => v.Klinik)
+                .WithMany(k => k.Veterinerler)
+                .HasForeignKey(v => v.KlinikId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Entity<Hizmet>()
+                .HasOne(h => h.Klinik)
+                .WithMany(k => k.Hizmetler)
+                .HasForeignKey(h => h.KlinikId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             builder.Entity<Randevu>()
                 .HasOne(r => r.Veteriner)
                 .WithMany(v => v.Randevular)

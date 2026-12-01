@@ -219,7 +219,7 @@ namespace VetClinicSystem.Migrations
                         column: x => x.KlinikId,
                         principalTable: "Klinikler",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -248,7 +248,7 @@ namespace VetClinicSystem.Migrations
                         column: x => x.KlinikId,
                         principalTable: "Klinikler",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(

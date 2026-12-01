@@ -554,9 +554,9 @@ namespace VetClinicSystem.Migrations
             modelBuilder.Entity("VetClinicSystem.Models.Hizmet", b =>
                 {
                     b.HasOne("VetClinicSystem.Models.Klinik", "Klinik")
-                        .WithMany("HIzmetler")
+                        .WithMany("Hizmetler")
                         .HasForeignKey("KlinikId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Klinik");
@@ -598,7 +598,7 @@ namespace VetClinicSystem.Migrations
                     b.HasOne("VetClinicSystem.Models.Klinik", "Klinik")
                         .WithMany("Veterinerler")
                         .HasForeignKey("KlinikId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("ApplicationUser");
@@ -620,7 +620,7 @@ namespace VetClinicSystem.Migrations
 
             modelBuilder.Entity("VetClinicSystem.Models.Klinik", b =>
                 {
-                    b.Navigation("HIzmetler");
+                    b.Navigation("Hizmetler");
 
                     b.Navigation("Veterinerler");
                 });

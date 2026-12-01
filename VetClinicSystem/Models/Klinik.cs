@@ -24,7 +24,7 @@ namespace VetClinicSystem.Models
         public TimeSpan KapanisSaati { get; set; } = new TimeSpan(18,0, 0);
 
         public ICollection<Veteriner> Veterinerler { get; set; } = new List<Veteriner>();
-        public ICollection<Hizmet> HIzmetler{ get; set; } = new List<Hizmet>();
+        public ICollection<Hizmet> Hizmetler{ get; set; } = new List<Hizmet>();
 
     }
 

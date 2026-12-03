@@ -29,6 +29,11 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
 
 builder.Services.AddControllersWithViews();
 
+builder.Services.AddControllersWithViews();
+
+// Ortak iş katmanını Dependency Injection konteynerine ekliyoruz
+builder.Services.AddScoped<VetClinicSystem.Services.IKlinikIslemService, VetClinicSystem.Services.KlinikIslemService>();
+
 var app = builder.Build();
 
 // Uygulama başlarken rolleri ve Admin kullanıcısını veritabanına ekle

@@ -260,7 +260,10 @@ namespace VetClinicSystem.Migrations
                     b.Property<int>("EvcilHayvanId")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("YapildiTarih")
+                    b.Property<DateTime?>("SonrakiDozTarihi")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("YapildigiTarih")
                         .HasColumnType("datetime2");
 
                     b.Property<DateTime?>("sonrakiDozTarihi")
@@ -387,6 +390,9 @@ namespace VetClinicSystem.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("BitisTarihi")
+                        .HasColumnType("datetime2");
 
                     b.Property<int>("Durum")
                         .HasColumnType("int");

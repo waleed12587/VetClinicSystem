@@ -12,8 +12,8 @@ using VetClinicSystem.Data;
 namespace VetClinicSystem.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261130171202_IlkVeritabaniKurulumu")]
-    partial class IlkVeritabaniKurulumu
+    [Migration("20261203210714_TemizKurulum")]
+    partial class TemizKurulum
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -263,7 +263,10 @@ namespace VetClinicSystem.Migrations
                     b.Property<int>("EvcilHayvanId")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("YapildiTarih")
+                    b.Property<DateTime?>("SonrakiDozTarihi")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("YapildigiTarih")
                         .HasColumnType("datetime2");
 
                     b.Property<DateTime?>("sonrakiDozTarihi")
@@ -390,6 +393,9 @@ namespace VetClinicSystem.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("BitisTarihi")
+                        .HasColumnType("datetime2");
 
                     b.Property<int>("Durum")
                         .HasColumnType("int");

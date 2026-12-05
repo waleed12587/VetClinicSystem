@@ -13,7 +13,9 @@ namespace VetClinicSystem.Models
 
         [Required(ErrorMessage = "yapildi tarih zorunludeur.")]
         [DataType(DataType.Date)]
-        public DateTime YapildiTarih { get; set; }
+        public DateTime YapildigiTarih { get; set; }
+        [DataType(DataType.Date)]
+        public DateTime? SonrakiDozTarihi { get; set; }
 
         [DataType(DataType.Date)]
         public DateTime? sonrakiDozTarihi { get; set; }

@@ -7,7 +7,7 @@ namespace VetClinicSystem.Models
         {
         Bekliyor = 0,
         Onaylandi,
-        Reddedilid,
+        Reddedildi,
         Tamamlandi
         }
     public class Randevu
@@ -16,6 +16,8 @@ namespace VetClinicSystem.Models
 
         [Required(ErrorMessage = "Randevu tarih ve saati zorunludur")]
         public DateTime RandevuTarihi { get; set;  }
+
+        public DateTime BitisTarihi { get; set; }
 
         public RandevuDurumu Durum { get; set; } = RandevuDurumu.Bekliyor;
 

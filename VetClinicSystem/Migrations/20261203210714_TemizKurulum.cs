@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace VetClinicSystem.Migrations
 {
     /// <inheritdoc />
-    public partial class IlkVeritabaniKurulumu : Migration
+    public partial class TemizKurulum : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -258,7 +258,8 @@ namespace VetClinicSystem.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     AsiAdi = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
-                    YapildiTarih = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    YapildigiTarih = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    SonrakiDozTarihi = table.Column<DateTime>(type: "datetime2", nullable: true),
                     sonrakiDozTarihi = table.Column<DateTime>(type: "datetime2", nullable: true),
                     EvcilHayvanId = table.Column<int>(type: "int", nullable: false)
                 },
@@ -304,6 +305,7 @@ namespace VetClinicSystem.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     RandevuTarihi = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    BitisTarihi = table.Column<DateTime>(type: "datetime2", nullable: false),
                     Durum = table.Column<int>(type: "int", nullable: false),
                     MuayeneNotu = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: true),
                     Ucret = table.Column<decimal>(type: "decimal(10,2)", nullable: false),

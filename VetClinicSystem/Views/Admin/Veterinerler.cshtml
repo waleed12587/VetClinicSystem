@@ -1,0 +1,43 @@
+﻿@model IEnumerable<VetClinicSystem.Models.Veteriner>
+@{
+    ViewData["Title"] = "Veteriner Hekimler";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Veteriner Hekimler</h2>
+        <a asp-action="VeterinerEkle" class="btn btn-success">+ Yeni Veteriner Ekle</a>
+    </div>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Ad Soyad</th>
+                <th>E-Posta (Giriş)</th>
+                <th>Uzmanlık</th>
+                <th>Mesai Saatleri</th>
+                <th>Verebildiği Hizmetler</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var vet in Model)
+            {
+                <tr>
+                    <td>@vet.AdSoyad</td>
+                    <td>@vet.ApplicationUser?.Email</td>
+                    <td>@vet.UzmanlikAlani</td>
+                    <td>@vet.MesaiBaslangic.ToString(@"hh\:mm") - @vet.MesaiBitis.ToString(@"hh\:mm")</td>
+                    <td>@string.Join(", ", vet.Hizmetler.Select(h => h.Ad))</td>
+                    <td>
+                        <a asp-action="VeterinerDuzenle" asp-route-id="@vet.Id" class="btn btn-sm btn-warning">Düzenle</a>
+                        <form asp-action="VeterinerSil" asp-route-id="@vet.Id" method="post" class="d-inline" onsubmit="return confirm('Hekimi silmek istediğinize emin misiniz?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <a asp-action="Index" class="btn btn-secondary">Panele Dön</a>
+</div>

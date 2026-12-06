@@ -1,0 +1,41 @@
+﻿@model IEnumerable<VetClinicSystem.Models.Hizmet>
+@{
+    ViewData["Title"] = "Hizmet Yönetimi";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Hizmetler</h2>
+        <a asp-action="HizmetEkle" class="btn btn-success">+ Yeni Hizmet Ekle</a>
+    </div>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Hizmet Adı</th>
+                <th>Klinik</th>
+                <th>Süre (Dakika)</th>
+                <th>Ücret (₺)</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Ad</td>
+                    <td>@item.Klinik?.Ad</td>
+                    <td>@item.SureDakika dk</td>
+                    <td>@item.Ucret.ToString("N2") ₺</td>
+                    <td>
+                        <a asp-action="HizmetDuzenle" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Düzenle</a>
+                        <form asp-action="HizmetSil" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('Bu hizmeti silmek istediğinize emin misiniz?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <a asp-action="Index" class="btn btn-secondary">Panele Dön</a>
+</div>

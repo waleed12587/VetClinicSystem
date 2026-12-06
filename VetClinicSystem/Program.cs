@@ -57,7 +57,23 @@ app.UseRouting();
 
 app.UseAuthentication(); // Kimlik doğrulama (Giriş yapmış mı?)
 app.UseAuthorization();  // Yetkilendirme (Bu sayfaya yetkisi var mı?)
-
+// Yeni kayıt olan kullanıcılara otomatik "Uye" rolü atayan ara katman
+app.Use(async (context, next) =>
+{
+    if (context.User.Identity?.IsAuthenticated == true &&
+        !context.User.IsInRole("Admin") &&
+        !context.User.IsInRole("Veteriner") &&
+        !context.User.IsInRole("Uye"))
+    {
+        var userManager = context.RequestServices.GetRequiredService<UserManager<ApplicationUser>>();
+        var user = await userManager.GetUserAsync(context.User);
+        if (user != null)
+        {
+            await userManager.AddToRoleAsync(user, "Uye");
+        }
+    }
+    await next();
+});
 app.MapStaticAssets();
 
 app.MapControllerRoute(

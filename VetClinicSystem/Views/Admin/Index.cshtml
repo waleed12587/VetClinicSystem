@@ -1,0 +1,46 @@
+﻿@{
+    ViewData["Title"] = "Admin Paneli";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Admin Yönetim Paneli</h2>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <h5 class="card-title">Klinikler</h5>
+                    <p class="card-text display-6">@ViewBag.KlinikSayisi</p>
+                    <a asp-action="Klinikler" class="btn btn-light btn-sm">Yönet</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <h5 class="card-title">Hizmetler</h5>
+                    <p class="card-text display-6">@ViewBag.HizmetSayisi</p>
+                    <a asp-action="Hizmetler" class="btn btn-light btn-sm">Yönet</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-info">
+                <div class="card-body">
+                    <h5 class="card-title">Veteriner Hekimler</h5>
+                    <p class="card-text display-6">@ViewBag.VeterinerSayisi</p>
+                    <a asp-action="Veterinerler" class="btn btn-light btn-sm">Yönet</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-dark bg-warning">
+                <div class="card-body">
+                    <h5 class="card-title">Bekleyen Randevular</h5>
+                    <p class="card-text display-6">@ViewBag.BekleyenRandevuSayisi</p>
+                    <span class="small">Toplam Kayıtlı Hayvan: @ViewBag.HayvanSayisi</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

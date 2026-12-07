@@ -266,9 +266,6 @@ namespace VetClinicSystem.Migrations
                     b.Property<DateTime>("YapildigiTarih")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateTime?>("sonrakiDozTarihi")
-                        .HasColumnType("datetime2");
-
                     b.HasKey("Id");
 
                     b.HasIndex("EvcilHayvanId");

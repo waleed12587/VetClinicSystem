@@ -1,0 +1,69 @@
+﻿@model IEnumerable<VetClinicSystem.Models.Randevu>
+@using VetClinicSystem.Models
+@{
+    ViewData["Title"] = "Randevularım";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Randevularım</h2>
+        <a asp-action="Al" class="btn btn-success">+ Yeni Randevu Al</a>
+    </div>
+
+    @if (TempData["Basari"] != null)
+    {
+        <div class="alert alert-success">@TempData["Basari"]</div>
+    }
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Evcil Hayvan</th>
+                <th>Hizmet</th>
+                <th>Veteriner Hekim</th>
+                <th>Tarih & Saat</th>
+                <th>Ücret</th>
+                <th>Durum</th>
+                <th>İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.EvcilHayvan?.Ad</td>
+                    <td>@r.Hizmet?.Ad (@r.SureDakika dk)</td>
+                    <td>@r.Veteriner?.AdSoyad</td>
+                    <td>@r.RandevuTarihi.ToString("dd.MM.yyyy HH:mm") - @r.BitisTarihi.ToString("HH:mm")</td>
+                    <td>@r.Ucret.ToString("N2") ₺</td>
+                    <td>
+                        @if (r.Durum == RandevuDurumu.Bekliyor)
+                        {
+                            <span class="badge bg-warning text-dark">Bekliyor</span>
+                        }
+                        else if (r.Durum == RandevuDurumu.Onaylandi)
+                        {
+                            <span class="badge bg-success">Onaylandı</span>
+                        }
+                        else if (r.Durum == RandevuDurumu.Reddedildi)
+                        {
+                            <span class="badge bg-danger">Reddedildi</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Tamamlandı</span>
+                        }
+                    </td>
+                    <td>
+                        @if (r.Durum == RandevuDurumu.Bekliyor)
+                        {
+                            <form asp-action="IptalEt" asp-route-id="@r.Id" method="post" onsubmit="return confirm('Randevuyu iptal etmek istiyor musunuz?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">İptal Et</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

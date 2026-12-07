@@ -1,0 +1,73 @@
+﻿@model VetClinicSystem.Models.EvcilHayvan
+@{
+    ViewData["Title"] = Model.Ad + " - Detay ve Aşı Takvimi";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>@Model.Ad (@Model.Tur - @Model.Irk)</h2>
+        <a asp-action="Index" class="btn btn-secondary">Hayvanlarıma Dön</a>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">Yeni Aşı Kaydı Ekle</div>
+        <div class="card-body">
+            <form asp-action="AsiEkle" method="post" class="row g-3">
+                <input type="hidden" name="EvcilHayvanId" value="@Model.Id" />
+                <div class="col-md-4">
+                    <label class="form-label">Aşı Adı</label>
+                    <input type="text" name="AsiAdi" class="form-control" placeholder="Örn: Kuduz, Karma Aşı" required />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Yapıldığı Tarih</label>
+                    <input type="date" name="YapildigiTarih" class="form-control" required />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Bir Sonraki Doz Tarihi</label>
+                    <input type="date" name="SonrakiDozTarihi" class="form-control" />
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-success w-100">Aşı Ekle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <h4>Aşı Geçmişi ve Yaklaşan Aşılar</h4>
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Aşı Adı</th>
+                <th>Yapıldığı Tarih</th>
+                <th>Bir Sonraki Doz Tarihi</th>
+                <th>Durum</th>
+                <th>İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var asi in Model.AsiKayitlari)
+            {
+                <tr>
+                    <td>@asi.AsiAdi</td>
+                    <td>@asi.YapildigiTarih.ToShortDateString()</td>
+                    <td>@(asi.SonrakiDozTarihi?.ToShortDateString() ?? "-")</td>
+                    <td>
+                        @if (asi.SonrakiDozTarihi.HasValue && asi.SonrakiDozTarihi.Value >= DateTime.Today)
+                        {
+                            <span class="badge bg-warning text-dark">Yaklaşıyor</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">Tamamlandı</span>
+                        }
+                    </td>
+                    <td>
+                        <form asp-action="AsiSil" asp-route-id="@asi.Id" method="post" onsubmit="return confirm('Aşı kaydını silmek istiyor musunuz?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

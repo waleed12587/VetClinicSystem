@@ -1,0 +1,46 @@
+﻿@model IEnumerable<VetClinicSystem.Models.EvcilHayvan>
+@{
+    ViewData["Title"] = "Evcil Hayvanlarım";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Evcil Hayvanlarım</h2>
+        <a asp-action="Ekle" class="btn btn-success">+ Yeni Evcil Hayvan Ekle</a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">Henüz kayıtlı bir evcil hayvanınız bulunmuyor.</div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var hayvan in Model)
+            {
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        @if (!string.IsNullOrEmpty(hayvan.FotografYolu))
+                        {
+                            <img src="@hayvan.FotografYolu" class="card-img-top" style="height: 200px; object-fit: cover;" alt="@hayvan.Ad" />
+                        }
+                        <div class="card-body">
+                            <h5 class="card-title">@hayvan.Ad</h5>
+                            <p class="card-text mb-1"><strong>Tür / Irk:</strong> @hayvan.Tur - @hayvan.Irk</p>
+                            <p class="card-text mb-1"><strong>Doğum Tarihi:</strong> @hayvan.DogumTarihi.ToShortDateString()</p>
+                            <p class="card-text mb-2"><strong>Kilo:</strong> @hayvan.Kilo kg</p>
+                            <span class="badge bg-primary">Kayıtlı Aşı: @hayvan.AsiKayitlari.Count</span>
+                        </div>
+                        <div class="card-footer d-flex justify-content-between">
+                            <a asp-action="Detay" asp-route-id="@hayvan.Id" class="btn btn-sm btn-info text-white">Aşılar & Detay</a>
+                            <a asp-action="Duzenle" asp-route-id="@hayvan.Id" class="btn btn-sm btn-warning">Düzenle</a>
+                            <form asp-action="Sil" asp-route-id="@hayvan.Id" method="post" class="d-inline" onsubmit="return confirm('Silmek istediğinize emin misiniz?');">
+                                <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

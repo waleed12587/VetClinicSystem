@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace VetClinicSystem.Migrations
 {
     /// <inheritdoc />
-    public partial class TemizKurulum : Migration
+    public partial class TemizBaslangic : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -260,7 +260,6 @@ namespace VetClinicSystem.Migrations
                     AsiAdi = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                     YapildigiTarih = table.Column<DateTime>(type: "datetime2", nullable: false),
                     SonrakiDozTarihi = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    sonrakiDozTarihi = table.Column<DateTime>(type: "datetime2", nullable: true),
                     EvcilHayvanId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>

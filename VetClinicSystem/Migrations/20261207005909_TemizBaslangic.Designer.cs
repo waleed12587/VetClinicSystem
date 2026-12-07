@@ -12,8 +12,8 @@ using VetClinicSystem.Data;
 namespace VetClinicSystem.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261203210714_TemizKurulum")]
-    partial class TemizKurulum
+    [Migration("20261207005909_TemizBaslangic")]
+    partial class TemizBaslangic
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -267,9 +267,6 @@ namespace VetClinicSystem.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<DateTime>("YapildigiTarih")
-                        .HasColumnType("datetime2");
-
-                    b.Property<DateTime?>("sonrakiDozTarihi")
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");

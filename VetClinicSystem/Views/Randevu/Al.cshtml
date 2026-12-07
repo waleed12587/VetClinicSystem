@@ -1,0 +1,125 @@
+﻿@{
+    ViewData["Title"] = "Randevu Al";
+    var hizmetler = ViewBag.Hizmetler as List<VetClinicSystem.Models.Hizmet> ?? new();
+}
+
+<div class="container mt-4">
+    <h2>Yeni Randevu Al</h2>
+
+    @if (TempData["Hata"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Hata"]</div>
+    }
+
+    <form asp-action="Al" method="post" class="mt-3 card p-4 shadow-sm">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label fw-bold">1. Evcil Hayvanınız</label>
+                <select name="evcilHayvanId" asp-items="ViewBag.Hayvanlar" class="form-select" required></select>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label fw-bold">2. Hizmet Seçin</label>
+                <select id="hizmetSecim" name="hizmetId" class="form-select" required>
+                    <option value="">-- Hizmet Seçiniz --</option>
+                    @foreach (var h in hizmetler)
+                    {
+                        <option value="@h.Id">@h.Ad (@h.SureDakika dk - @h.Ucret ₺)</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label fw-bold">3. Tarih Seçin</label>
+                <input type="date" id="tarihSecim" name="tarih" class="form-control"
+                       min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                       value="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" required />
+            </div>
+        </div>
+
+        <hr class="my-4" />
+
+        <h5>4. Müsait Veteriner Hekimler ve Saatler</h5>
+        <div id="musaitlikAlani" class="mt-2">
+            <div class="alert alert-secondary">Müsait saatleri görmek için lütfen bir hizmet ve tarih seçiniz.</div>
+        </div>
+
+        <input type="hidden" id="secilenVeterinerId" name="veterinerId" required />
+        <input type="hidden" id="secilenSaat" name="saat" required />
+
+        <div class="mt-4">
+            <button type="submit" id="randevuGonderBtn" class="btn btn-primary" disabled>Randevuyu Onayla</button>
+            <a asp-action="Index" class="btn btn-secondary">İptal</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        const hizmetSelect = document.getElementById("hizmetSecim");
+        const tarihInput = document.getElementById("tarihSecim");
+        const musaitlikAlani = document.getElementById("musaitlikAlani");
+        const vetInput = document.getElementById("secilenVeterinerId");
+        const saatInput = document.getElementById("secilenSaat");
+        const gonderBtn = document.getElementById("randevuGonderBtn");
+
+        async function musaitSaatleriYukle() {
+            const hizmetId = hizmetSelect.value;
+            const tarih = tarihInput.value;
+
+            vetInput.value = "";
+            saatInput.value = "";
+            gonderBtn.disabled = true;
+
+            if (!hizmetId || !tarih) return;
+
+            musaitlikAlani.innerHTML = '<div class="text-muted">Müsait saatler kontrol ediliyor...</div>';
+
+            const response = await fetch(`/Randevu/MusaitSaatleriGetir?hizmetId=${hizmetId}&tarih=${tarih}`);
+            const veterinerler = await response.json();
+
+            if (veterinerler.length === 0) {
+                musaitlikAlani.innerHTML = '<div class="alert alert-warning">Bu hizmeti verebilen veteriner hekim bulunamadı.</div>';
+                return;
+            }
+
+            let html = '<div class="row g-3">';
+            veterinerler.forEach(vet => {
+                html += `
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header fw-bold">${vet.veterinerAdSoyad} <span class="badge bg-info text-dark">${vet.uzmanlikAlani}</span></div>
+                                    <div class="card-body d-flex flex-wrap gap-2">`;
+
+                if (vet.musaitSaatler.length === 0) {
+                    html += '<span class="text-danger small">Bu tarihte boş saat kalmamıştır.</span>';
+                } else {
+                    vet.musaitSaatler.forEach(saat => {
+                        html += `<button type="button" class="btn btn-outline-success btn-sm saat-btn"
+                                            onclick="saatSec(this, ${vet.veterinerId}, '${saat}')">${saat}</button>`;
+                    });
+                }
+
+                html += `</div></div></div>`;
+            });
+            html += '</div>';
+            musaitlikAlani.innerHTML = html;
+        }
+
+        function saatSec(btn, vetId, saat) {
+            document.querySelectorAll(".saat-btn").forEach(b => {
+                b.classList.remove("btn-success", "text-white");
+                b.classList.add("btn-outline-success");
+            });
+            btn.classList.remove("btn-outline-success");
+            btn.classList.add("btn-success", "text-white");
+
+            vetInput.value = vetId;
+            saatInput.value = saat;
+            gonderBtn.disabled = false;
+        }
+
+        hizmetSelect.addEventListener("change", musaitSaatleriYukle);
+        tarihInput.addEventListener("change", musaitSaatleriYukle);
+    </script>
+}

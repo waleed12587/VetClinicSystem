@@ -17,8 +17,6 @@ namespace VetClinicSystem.Models
         [DataType(DataType.Date)]
         public DateTime? SonrakiDozTarihi { get; set; }
 
-        [DataType(DataType.Date)]
-        public DateTime? sonrakiDozTarihi { get; set; }
 
         public int EvcilHayvanId { get; set; }
         public EvcilHayvan? EvcilHayvan { get; set; }

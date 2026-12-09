@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "vet-clinic-mcp": {
+      "type": "http",
+      "url": "https://localhost:7260/mcp"
+    }
+  }
+}

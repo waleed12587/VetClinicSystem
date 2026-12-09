@@ -34,6 +34,10 @@ builder.Services.AddControllersWithViews();
 // Ortak iş katmanını Dependency Injection konteynerine ekliyoruz
 builder.Services.AddScoped<VetClinicSystem.Services.IKlinikIslemService, VetClinicSystem.Services.KlinikIslemService>();
 
+// MCP (Model Context Protocol) Sunucusunu ve araçlarını kaydediyoruz
+builder.Services.AddMcpServer()
+    .WithHttpTransport()
+    .WithToolsFromAssembly();
 var app = builder.Build();
 
 // Uygulama başlarken rolleri ve Admin kullanıcısını veritabanına ekle
@@ -83,5 +87,8 @@ app.MapControllerRoute(
 
 app.MapRazorPages()
    .WithStaticAssets();
+// AI istemcilerinin (VS Code Copilot, Claude Desktop vb.) bağlanacağı MCP uç noktası
+app.MapMcp("/mcp");
+
 
 app.Run();

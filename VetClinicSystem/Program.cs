@@ -113,5 +113,13 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.MapRazorPages();
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Home}/{action=Index}/{id?}");
 
+app.MapRazorPages();
+app.MapControllers();   // Needed for REST API (/api/klinik/...)
+app.MapMcp("/mcp");     // Needed for MCP server (/mcp)
+
+app.Run();
 app.Run();

@@ -3,39 +3,78 @@
     ViewData["Title"] = "Hizmet Yönetimi";
 }
 
-<div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2>Hizmetler</h2>
-        <a asp-action="HizmetEkle" class="btn btn-success">+ Yeni Hizmet Ekle</a>
+<div class="page-wrapper animate-fade-in-up">
+    <div class="mb-4">
+        <h2 class="fw-bold mb-1"><i class="bi bi-tags text-primary me-2"></i>Hizmet Yönetimi</h2>
+        <p class="text-muted mb-0">Veteriner hizmetlerini, sürelerini ve ücretlerini yönetin</p>
     </div>
 
-    <table class="table table-bordered table-striped">
-        <thead class="table-dark">
-            <tr>
-                <th>Hizmet Adı</th>
-                <th>Klinik</th>
-                <th>Süre (Dakika)</th>
-                <th>Ücret (₺)</th>
-                <th>İşlemler</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>@item.Ad</td>
-                    <td>@item.Klinik?.Ad</td>
-                    <td>@item.SureDakika dk</td>
-                    <td>@item.Ucret.ToString("N2") ₺</td>
-                    <td>
-                        <a asp-action="HizmetDuzenle" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Düzenle</a>
-                        <form asp-action="HizmetSil" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('Bu hizmeti silmek istediğinize emin misiniz?');">
-                            <button type="submit" class="btn btn-sm btn-danger">Sil</button>
-                        </form>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-    <a asp-action="Index" class="btn btn-secondary">Panele Dön</a>
+    <div class="row justify-content-between mb-4">
+        <div>
+            <a asp-action="HizmetEkle" class="btn btn-primary">
+                <i class="bi bi-plus-circle me-1"></i>Yeni Hizmet Ekle
+            </a>
+        </div>
+        <div>
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1"></i>Panele Dön
+            </a>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="card border-0 shadow-sm">
+            <div class="card-body text-center py-5">
+                <div class="empty-state">
+                    <i class="bi bi-tags text-muted"></i>
+                    <h5>Henüz hizmet kaydı yok</h5>
+                    <p>Yeni bir hizmet ekleyerek başlayabilirsiniz.</p>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">Hizmet Adı</th>
+                        <th>Klinik</th>
+                        <th>Süre (Dakika)</th>
+                        <th>Ücret (₺)</th>
+                        <th class="text-end pe-4">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold">
+                                <i class="bi bi-tag-fill text-primary me-2"></i>@item.Ad
+                            </td>
+                            <td>
+                                <span class="badge bg-primary-light text-primary">
+                                    <i class="bi bi-building me-1"></i>@item.Klinik?.Ad
+                                </span>
+                            </td>
+                            <td>@item.SureDakika dk</td>
+                            <td class="fw-bold text-danger">@item.Ucret.ToString("N2") ₺</td>
+                            <td class="text-end pe-4">
+                                <a asp-action="HizmetDuzenle" asp-route-id="@item.Id" class="btn btn-sm btn-warning me-1">
+                                    <i class="bi bi-pencil-fill"></i>Düzenle
+                                </a>
+                                <form asp-action="HizmetSil" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('Bu hizmeti silmek istediğinize emin misiniz?');">
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        <i class="bi bi-trash-fill"></i> Sil
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
 </div>

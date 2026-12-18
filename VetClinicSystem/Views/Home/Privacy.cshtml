@@ -1,6 +1,53 @@
 ﻿@{
-    ViewData["Title"] = "Privacy Policy";
+    ViewData["Title"] = "Gizlilik Politikası";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<div class="page-wrapper animate-fade-in-up">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h2 class="fw-bold mb-0"><i class="bi bi-shield-lock text-primary me-2"></i>Gizlilik Politikası</h2>
+                </div>
+                <div class="card-body p-4">
+                    <p class="lead text-muted mb-4">VetClinicSystem olarak, kullanıcılarımızın gizliliğine ve veri güvenliğine en büyük önem vermekteyiz.</p>
+
+                    <div class="mb-4">
+                        <h5 class="fw-bold text-primary"><i class="bi bi-database-fill-check me-2"></i>Toplanan Veriler</h5>
+                        <ul class="list-unstyled ms-3">
+                            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Kullanıcı hesap bilgileri (ad, e-posta, şifre hash'i)</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Evcil hayvan bilgileri (ad, tür, ırk, doğum tarihi, kilo, fotoğraf)</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Randevu kayıtları ve veteriner hekim notları</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Aşı takvimi ve sağlık geçmişi verileri</li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5 class="fw-bold text-primary"><i class="bi bi-shield-fill-check me-2"></i>Veri Güvenliği</h5>
+                        <ul class="list-unstyled ms-3">
+                            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Tüm veriler şifreli veritabanında (SQL Server) saklanır</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Şifreler ASP.NET Core Identity ile güvenli hash algoritmasıyla saklanır</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>HTTPS zorunlu yönlendirme aktif</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Rol tabanlı yetkilendirme (Admin, Veteriner, Üye) ile veri izolasyonu</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>IDOR koruması: Kullanıcılar sadece kendi verilerine erişebilir</li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5 class="fw-bold text-primary"><i class="bi bi-person-check-fill me-2"></i>Kullanıcı Hakları</h5>
+                        <ul class="list-unstyled ms-3">
+                            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Verilerinize erişme, düzeltme ve silme hakkı</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Hesap silme talebi oluşturma</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Veri taşınabilirliği (export) talebi</li>
+                        </ul>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle-fill me-2"></i>
+                        <strong>Not:</strong> Bu gizlilik politikası örnek bir metindir. Gerçek bir üretim uygulamasında KVKK/GDPR uyumlu kapsamlı bir politika hazırlanmalıdır.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

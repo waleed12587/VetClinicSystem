@@ -1,0 +1,58 @@
+@page
+@model VetClinicSystem.Areas.Identity.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "Kayıt Ol";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="auth-page animate-fade-in-up">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="brand-icon">
+                <i class="bi bi-person-plus-fill"></i>
+            </div>
+            <h2>Kayıt Ol</h2>
+            <p>VetClinicSystem ailesine katılın</p>
+        </div>
+
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.AdSoyad" class="form-control" placeholder="Ad Soyad" />
+                <label asp-for="Input.AdSoyad">Ad Soyad</label>
+                <span asp-validation-for="Input.AdSoyad" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Email" class="form-control" placeholder="name@example.com" />
+                <label asp-for="Input.Email">E-Posta</label>
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Password" type="password" class="form-control" placeholder="Şifre" />
+                <label asp-for="Input.Password">Şifre</label>
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-4">
+                <input asp-for="Input.ConfirmPassword" type="password" class="form-control" placeholder="Şifre Tekrar" />
+                <label asp-for="Input.ConfirmPassword">Şifre Tekrar</label>
+                <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-2">
+                <i class="bi bi-person-plus me-2"></i>Kayıt Ol
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Zaten hesabınız var mı? <a asp-page="./Login">Giriş Yap</a></p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

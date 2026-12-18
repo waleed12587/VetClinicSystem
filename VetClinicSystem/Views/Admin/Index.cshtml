@@ -2,43 +2,103 @@
     ViewData["Title"] = "Admin Paneli";
 }
 
-<div class="container mt-4">
-    <h2 class="mb-4">Admin Yönetim Paneli</h2>
+<div class="page-wrapper animate-fade-in-up">
+    <div class="mb-4">
+        <h2 class="fw-bold mb-1"><i class="bi bi-gear-fill text-danger me-2"></i>Admin Yönetim Paneli</h2>
+        <p class="text-muted mb-0">Sistem yönetimi, klinik, hizmet ve veteriner hekim yönetimi</p>
+    </div>
 
-    <div class="row g-3 mb-4">
-        <div class="col-md-3">
-            <div class="card text-white bg-primary">
-                <div class="card-body">
-                    <h5 class="card-title">Klinikler</h5>
-                    <p class="card-text display-6">@ViewBag.KlinikSayisi</p>
-                    <a asp-action="Klinikler" class="btn btn-light btn-sm">Yönet</a>
+    <!-- Stats Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-6 col-lg-3">
+            <div class="stat-card h-100">
+                <div class="stat-icon bg-primary-light text-primary mx-auto mb-2">
+                    <i class="bi bi-building-fill"></i>
+                </div>
+                <div class="stat-value">@ViewBag.KlinikSayisi</div>
+                <div class="stat-label">Klinikler</div>
+                <a asp-action="Klinikler" class="btn btn-sm btn-outline-primary mt-2 w-100">Yönet</a>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="stat-card h-100">
+                <div class="stat-icon bg-success-light text-success mx-auto mb-2">
+                    <i class="bi bi-tags-fill"></i>
+                </div>
+                <div class="stat-value">@ViewBag.HizmetSayisi</div>
+                <div class="stat-label">Hizmetler</div>
+                <a asp-action="Hizmetler" class="btn btn-sm btn-outline-success mt-2 w-100">Yönet</a>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="stat-card h-100">
+                <div class="stat-icon bg-info-light text-info mx-auto mb-2">
+                    <i class="bi bi-person-badge-fill"></i>
+                </div>
+                <div class="stat-value">@ViewBag.VeterinerSayisi</div>
+                <div class="stat-label">Veteriner Hekimler</div>
+                <a asp-action="Veterinerler" class="btn btn-sm btn-outline-info mt-2 w-100">Yönet</a>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="stat-card h-100">
+                <div class="stat-icon bg-warning-light text-warning mx-auto mb-2">
+                    <i class="bi bi-hourglass-split"></i>
+                </div>
+                <div class="stat-value">@ViewBag.BekleyenRandevuSayisi</div>
+                <div class="stat-label">Bekleyen Randevular</div>
+                <small class="text-muted">Hayvan: @ViewBag.HayvanSayisi</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions Grid -->
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+            <div class="card feature-card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="bg-primary-bg text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <i class="bi bi-building-fill" style="font-size: 1.5rem;"></i>
+                    </div>
+                    <h5 class="fw-bold">Klinik Yönetimi</h5>
+                    <p class="text-muted small mb-3">Klinik ekle, düzenle, sil ve çalışma saatlerini ayarla.</p>
+                    <a asp-action="Klinikler" class="btn btn-outline-primary btn-sm">Yönet</a>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card text-white bg-success">
-                <div class="card-body">
-                    <h5 class="card-title">Hizmetler</h5>
-                    <p class="card-text display-6">@ViewBag.HizmetSayisi</p>
-                    <a asp-action="Hizmetler" class="btn btn-light btn-sm">Yönet</a>
+        <div class="col-md-6 col-lg-3">
+            <div class="card feature-card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="bg-success-bg text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <i class="bi bi-tags-fill" style="font-size: 1.5rem;"></i>
+                    </div>
+                    <h5 class="fw-bold">Hizmet Yönetimi</h5>
+                    <p class="text-muted small mb-3">Veteriner hizmetlerini, süreleri ve ücretleri belirleyin.</p>
+                    <a asp-action="Hizmetler" class="btn btn-outline-success btn-sm">Yönet</a>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card text-white bg-info">
-                <div class="card-body">
-                    <h5 class="card-title">Veteriner Hekimler</h5>
-                    <p class="card-text display-6">@ViewBag.VeterinerSayisi</p>
-                    <a asp-action="Veterinerler" class="btn btn-light btn-sm">Yönet</a>
+        <div class="col-md-6 col-lg-3">
+            <div class="card feature-card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="bg-info-bg text-info rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <i class="bi bi-person-badge-fill" style="font-size: 1.5rem;"></i>
+                    </div>
+                    <h5 class="fw-bold">Veteriner Yönetimi</h5>
+                    <p class="text-muted small mb-3">Hekim ekle, uzmanlık alanlarını ve hizmetlerini atayın.</p>
+                    <a asp-action="Veterinerler" class="btn btn-outline-info btn-sm">Yönet</a>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card text-dark bg-warning">
-                <div class="card-body">
-                    <h5 class="card-title">Bekleyen Randevular</h5>
-                    <p class="card-text display-6">@ViewBag.BekleyenRandevuSayisi</p>
-                    <span class="small">Toplam Kayıtlı Hayvan: @ViewBag.HayvanSayisi</span>
+        <div class="col-md-6 col-lg-3">
+            <div class="card feature-card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="bg-warning-bg text-warning rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <i class="bi bi-calendar-check-fill" style="font-size: 1.5rem;"></i>
+                    </div>
+                    <h5 class="fw-bold">Randevu Paneli</h5>
+                    <p class="text-muted small mb-3">Tüm randevuları görüntüleyin ve takip edin.</p>
+                    <a asp-controller="Randevu" asp-action="VeterinerPaneli" class="btn btn-outline-warning btn-sm">Görüntüle</a>
                 </div>
             </div>
         </div>

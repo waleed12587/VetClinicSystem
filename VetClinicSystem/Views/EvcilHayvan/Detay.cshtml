@@ -3,71 +3,126 @@
     ViewData["Title"] = Model.Ad + " - Detay ve Aşı Takvimi";
 }
 
-<div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2>@Model.Ad (@Model.Tur - @Model.Irk)</h2>
-        <a asp-action="Index" class="btn btn-secondary">Hayvanlarıma Dön</a>
+<div class="page-wrapper animate-fade-in-up">
+    <!-- Header with Pet Summary & Back Button -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+        <div class="d-flex align-items-center gap-3">
+            @if (!string.IsNullOrEmpty(Model.FotografYolu))
+            {
+                <img src="@Model.FotografYolu" alt="@Model.Ad" class="rounded-circle shadow-sm" style="width: 70px; height: 70px; object-fit: cover; border: 2px solid var(--color-primary);" />
+            }
+            else
+            {
+                <div class="bg-primary-light text-primary rounded-circle d-flex align-items-center justify-content-center shadow-sm" style="width: 70px; height: 70px; font-size: 2rem;">
+                    <i class="bi bi-heart-fill"></i>
+                </div>
+            }
+            <div>
+                <div class="d-flex align-items-center gap-2">
+                    <h2 class="fw-bold mb-0">@Model.Ad</h2>
+                    <span class="badge bg-primary-light text-primary">@Model.Tur</span>
+                </div>
+                <p class="text-muted mb-0">
+                    <i class="bi bi-award me-1"></i>Irk: <strong>@Model.Irk</strong> &bull;
+                    <i class="bi bi-calendar-event me-1"></i>Doğum: <strong>@Model.DogumTarihi.ToString("dd.MM.yyyy")</strong> &bull;
+                    <i class="bi bi-weight me-1"></i>Kilo: <strong>@Model.Kilo kg</strong>
+                </p>
+            </div>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i>Hayvanlarıma Dön
+        </a>
     </div>
 
-    <div class="card mb-4">
-        <div class="card-header bg-primary text-white">Yeni Aşı Kaydı Ekle</div>
-        <div class="card-body">
+    <!-- Add Vaccine Card -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary-bg border-0 d-flex align-items-center">
+            <h5 class="mb-0 text-primary"><i class="bi bi-shield-plus me-2"></i>Yeni Aşı Kaydı Ekle</h5>
+        </div>
+        <div class="card-body p-4">
             <form asp-action="AsiEkle" method="post" class="row g-3">
                 <input type="hidden" name="EvcilHayvanId" value="@Model.Id" />
                 <div class="col-md-4">
-                    <label class="form-label">Aşı Adı</label>
-                    <input type="text" name="AsiAdi" class="form-control" placeholder="Örn: Kuduz, Karma Aşı" required />
+                    <label class="form-label"><i class="bi bi-tag-fill me-1"></i>Aşı Adı *</label>
+                    <input type="text" name="AsiAdi" class="form-control" placeholder="Örn: Kuduz, Karma Aşı, Parazit" required />
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label">Yapıldığı Tarih</label>
-                    <input type="date" name="YapildigiTarih" class="form-control" required />
+                    <label class="form-label"><i class="bi bi-calendar-check-fill me-1"></i>Yapıldığı Tarih *</label>
+                    <input type="date" name="YapildigiTarih" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" required />
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label">Bir Sonraki Doz Tarihi</label>
+                    <label class="form-label"><i class="bi bi-calendar-plus-fill me-1"></i>Bir Sonraki Doz Tarihi</label>
                     <input type="date" name="SonrakiDozTarihi" class="form-control" />
                 </div>
                 <div class="col-md-2 d-flex align-items-end">
-                    <button type="submit" class="btn btn-success w-100">Aşı Ekle</button>
+                    <button type="submit" class="btn btn-success w-100">
+                        <i class="bi bi-plus-circle-fill me-1"></i>Aşı Ekle
+                    </button>
                 </div>
             </form>
         </div>
     </div>
 
-    <h4>Aşı Geçmişi ve Yaklaşan Aşılar</h4>
-    <table class="table table-bordered table-striped">
-        <thead class="table-dark">
-            <tr>
-                <th>Aşı Adı</th>
-                <th>Yapıldığı Tarih</th>
-                <th>Bir Sonraki Doz Tarihi</th>
-                <th>Durum</th>
-                <th>İşlem</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var asi in Model.AsiKayitlari)
+    <!-- Vaccine History Table Card -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+            <h5 class="mb-0"><i class="bi bi-heart-pulse-fill text-primary me-2"></i>Aşı Geçmişi ve Yaklaşan Aşılar</h5>
+            <span class="badge bg-primary-light text-primary">@Model.AsiKayitlari.Count Kayıt</span>
+        </div>
+        <div class="card-body p-0">
+            @if (!Model.AsiKayitlari.Any())
             {
-                <tr>
-                    <td>@asi.AsiAdi</td>
-                    <td>@asi.YapildigiTarih.ToShortDateString()</td>
-                    <td>@(asi.SonrakiDozTarihi?.ToShortDateString() ?? "-")</td>
-                    <td>
-                        @if (asi.SonrakiDozTarihi.HasValue && asi.SonrakiDozTarihi.Value >= DateTime.Today)
-                        {
-                            <span class="badge bg-warning text-dark">Yaklaşıyor</span>
-                        }
-                        else
-                        {
-                            <span class="badge bg-success">Tamamlandı</span>
-                        }
-                    </td>
-                    <td>
-                        <form asp-action="AsiSil" asp-route-id="@asi.Id" method="post" onsubmit="return confirm('Aşı kaydını silmek istiyor musunuz?');">
-                            <button type="submit" class="btn btn-sm btn-danger">Sil</button>
-                        </form>
-                    </td>
-                </tr>
+                <div class="text-center py-5">
+                    <i class="bi bi-shield-exclamation text-muted" style="font-size: 3rem; opacity: 0.5;"></i>
+                    <p class="text-muted mt-3 mb-1">Henüz kayıtlı aşı bulunmuyor.</p>
+                    <small class="text-muted">Yukarıdaki formu kullanarak ilk aşı kaydını ekleyebilirsiniz.</small>
+                </div>
             }
-        </tbody>
-    </table>
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">Aşı Adı</th>
+                                <th>Yapıldığı Tarih</th>
+                                <th>Bir Sonraki Doz Tarihi</th>
+                                <th>Durum</th>
+                                <th class="text-end pe-4">İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var asi in Model.AsiKayitlari)
+                            {
+                                <tr>
+                                    <td class="ps-4 fw-bold">
+                                        <i class="bi bi-shield-fill-check text-success me-2"></i>@asi.AsiAdi
+                                    </td>
+                                    <td>@asi.YapildigiTarih.ToString("dd.MM.yyyy")</td>
+                                    <td>@(asi.SonrakiDozTarihi?.ToString("dd.MM.yyyy") ?? "-")</td>
+                                    <td>
+                                        @if (asi.SonrakiDozTarihi.HasValue && asi.SonrakiDozTarihi.Value >= DateTime.Today)
+                                        {
+                                            <span class="badge badge-bekliyor"><i class="bi bi-clock-fill me-1"></i>Yaklaşıyor</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-onaylandi"><i class="bi bi-check-circle-fill me-1"></i>Tamamlandı</span>
+                                        }
+                                    </td>
+                                    <td class="text-end pe-4">
+                                        <form asp-action="AsiSil" asp-route-id="@asi.Id" method="post" class="d-inline" onsubmit="return confirm('Bu aşı kaydını silmek istediğinize emin misiniz?');">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Sil">
+                                                <i class="bi bi-trash-fill"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
 </div>

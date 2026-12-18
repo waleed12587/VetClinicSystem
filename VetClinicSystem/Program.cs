@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using VetClinicSystem.Data;
 using VetClinicSystem.Models;
@@ -10,7 +10,13 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
     ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlServer(connectionString));
+    options.UseSqlServer(connectionString, sqlOptions =>
+    {
+        sqlOptions.EnableRetryOnFailure(
+            maxRetryCount: 5,
+            maxRetryDelay: TimeSpan.FromSeconds(10),
+            errorNumbersToAdd: null);
+    }));
 
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
@@ -27,7 +33,19 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
 .AddRoles<IdentityRole>()
 .AddEntityFrameworkStores<ApplicationDbContext>();
 
-builder.Services.AddControllersWithViews();
+// Cookie ayarları - Identity Razor Pages (Login, Logout, AccessDenied) yolları
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Identity/Account/Login";
+    options.AccessDeniedPath = "/Identity/Account/AccessDenied";
+    options.LogoutPath = "/Identity/Account/Logout";
+    options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
+    options.SlidingExpiration = true;
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+    options.Cookie.SameSite = SameSiteMode.Lax;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+});
 
 builder.Services.AddControllersWithViews();
 
@@ -38,12 +56,22 @@ builder.Services.AddScoped<VetClinicSystem.Services.IKlinikIslemService, VetClin
 builder.Services.AddMcpServer()
     .WithHttpTransport()
     .WithToolsFromAssembly();
+
 var app = builder.Build();
 
 // Uygulama başlarken rolleri ve Admin kullanıcısını veritabanına ekle
 using (var scope = app.Services.CreateScope())
 {
-    await DbSeeder.SeedVerileriYukleAsync(scope.ServiceProvider);
+    try
+    {
+        await DbSeeder.SeedVerileriYukleAsync(scope.ServiceProvider);
+    }
+    catch (Exception ex)
+    {
+        var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "Veritabanı seeding sırasında hata oluştu");
+        throw;
+    }
 }
 
 if (app.Environment.IsDevelopment())
@@ -57,6 +85,7 @@ else
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles();
 app.UseRouting();
 
 app.UseAuthentication(); // Kimlik doğrulama (Giriş yapmış mı?)
@@ -78,17 +107,11 @@ app.Use(async (context, next) =>
     }
     await next();
 });
-app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
-    .WithStaticAssets();
+    pattern: "{controller=Home}/{action=Index}/{id?}");
 
-app.MapRazorPages()
-   .WithStaticAssets();
-// AI istemcilerinin (VS Code Copilot, Claude Desktop vb.) bağlanacağı MCP uç noktası
-app.MapMcp("/mcp");
-
+app.MapRazorPages();
 
 app.Run();

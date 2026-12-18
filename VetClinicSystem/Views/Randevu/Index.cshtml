@@ -4,66 +4,136 @@
     ViewData["Title"] = "Randevularım";
 }
 
-<div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2>Randevularım</h2>
-        <a asp-action="Al" class="btn btn-success">+ Yeni Randevu Al</a>
+<div class="page-wrapper animate-fade-in-up">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Randevularım</h2>
+            <p class="text-muted mb-0">Randevu geçmişinizi ve aktif randevularınızı kontrol edin</p>
+        </div>
+        <a asp-action="Al" class="btn btn-primary">
+            <i class="bi bi-calendar-plus-fill me-1"></i>Yeni Randevu Al
+        </a>
     </div>
 
-    @if (TempData["Basari"] != null)
+    @if (TempData["Basari"] != null || TempData["Hata"] != null)
     {
-        <div class="alert alert-success">@TempData["Basari"]</div>
+        <div class="row mt-3">
+            @if (TempData["Basari"] != null)
+            {
+                <div class="col-6 col-sm-4 mb-2">
+                    <div class="alert alert-success alert-dismissible fade show">
+                        <i class="bi bi-check-circle-fill me-2"></i>@TempData["Basari"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+                    </div>
+                </div>
+            }
+            @if (TempData["Hata"] != null)
+            {
+                <div class="col-6 col-sm-4 mb-2">
+                    <div class="alert alert-danger alert-dismissible fade show">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>@TempData["Hata"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+                    </div>
+                </div>
+            }
+        </div>
     }
 
-    <table class="table table-bordered table-striped">
-        <thead class="table-dark">
-            <tr>
-                <th>Evcil Hayvan</th>
-                <th>Hizmet</th>
-                <th>Veteriner Hekim</th>
-                <th>Tarih & Saat</th>
-                <th>Ücret</th>
-                <th>Durum</th>
-                <th>İşlem</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var r in Model)
-            {
-                <tr>
-                    <td>@r.EvcilHayvan?.Ad</td>
-                    <td>@r.Hizmet?.Ad (@r.SureDakika dk)</td>
-                    <td>@r.Veteriner?.AdSoyad</td>
-                    <td>@r.RandevuTarihi.ToString("dd.MM.yyyy HH:mm") - @r.BitisTarihi.ToString("HH:mm")</td>
-                    <td>@r.Ucret.ToString("N2") ₺</td>
-                    <td>
-                        @if (r.Durum == RandevuDurumu.Bekliyor)
-                        {
-                            <span class="badge bg-warning text-dark">Bekliyor</span>
-                        }
-                        else if (r.Durum == RandevuDurumu.Onaylandi)
-                        {
-                            <span class="badge bg-success">Onaylandı</span>
-                        }
-                        else if (r.Durum == RandevuDurumu.Reddedildi)
-                        {
-                            <span class="badge bg-danger">Reddedildi</span>
-                        }
-                        else
-                        {
-                            <span class="badge bg-secondary">Tamamlandı</span>
-                        }
-                    </td>
-                    <td>
-                        @if (r.Durum == RandevuDurumu.Bekliyor)
-                        {
-                            <form asp-action="IptalEt" asp-route-id="@r.Id" method="post" onsubmit="return confirm('Randevuyu iptal etmek istiyor musunuz?');">
-                                <button type="submit" class="btn btn-sm btn-outline-danger">İptal Et</button>
-                            </form>
-                        }
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+    @if (!Model.Any())
+    {
+        <div class="card border-0 shadow-sm py-5">
+            <div class="card-body text-center">
+                <i class="bi bi-calendar-x text-muted mb-3" style="font-size: 3rem;"></i>
+                <h4 class="text-muted">Henüz Randevunuz Yok</h4>
+                <p class="text-muted mb-4">Yeni bir randevu alarak evcil dostunuzun sağlığını planlayabilirsiniz.</p>
+                <a asp-action="Al" class="btn btn-primary mt-3">
+                    <i class="bi bi-calendar-plus-fill me-2"></i>Randevu Al
+                </a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="pe-3">Evcil Hayvan</th>
+                        <th>Hizmet</th>
+                        <th>Veteriner Hekim</th>
+                        <th>Tarih &amp; Saat</th>
+                        <th class="text-end">Ücret</th>
+                        <th class="text-end">Durum</th>
+                        <th class="text-end ps-2">İşlem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold text-primary">
+                                <i class="bi bi-heart-fill me-2"></i>@r.EvcilHayvan?.Ad
+                            </td>
+                            <td class="text-truncate">
+                                <span class="badge bg-primary-light text-primary">
+                                    <i class="bi bi-tags me-1"></i>@r.Hizmet?.Ad
+                                </span>
+                            </td>
+                            <td>
+                                @if (r.Veteriner != null)
+                                {
+                                    <span class="badge bg-primary-light text-primary">
+                                        <i class="bi bi-person-badge-fill me-1"></i>@r.Veteriner.AdSoyad
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Seçilmedi</span>
+                                }
+                            </td>
+                            <td>
+                                <span class="text-truncate">@r.RandevuTarihi.ToString("dd.MM.yyyy")</span><br>
+                                <small class="text-muted">@r.BitisTarihi.ToString("HH:mm") - @r.SureDakika dk</small>
+                            </td>
+                            <td class="text-end fw-bold">
+                                <span class="text-danger">@r.Ucret.ToString("N2") ₺</span>
+                            </td>
+                            <td class="text-end">
+                                @if (r.Durum == VetClinicSystem.Models.RandevuDurumu.Bekliyor)
+                                {
+                                    <span class="badge badge-bekliyor"><i class="bi bi-clock-fill me-1"></i>Bekliyor</span>
+                                }
+                                else if (r.Durum == VetClinicSystem.Models.RandevuDurumu.Onaylandi)
+                                {
+                                    <span class="badge badge-onaylandi"><i class="bi bi-check-circle-fill me-1"></i>Onaylandı</span>
+                                }
+                                else if (r.Durum == VetClinicSystem.Models.RandevuDurumu.Reddedildi)
+                                {
+                                    <span class="badge badge-danger"><i class="bi bi-x-circle-fill me-1"></i>Reddedildi</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-success"><i class="bi bi-check-circle-fill me-1"></i>Tamamlandı</span>
+                                }
+                            </td>
+                            <td class="text-end pe-2">
+                                @if (r.Durum == VetClinicSystem.Models.RandevuDurumu.Bekliyor)
+                                {
+                                    <form asp-action="IptalEt" asp-route-id="@r.Id" method="post" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Randevuyu İptal Et">
+                                            <i class="bi bi-x-circle-fill"></i>
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="text-muted opacity-50">İptal Edilemez</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
 </div>

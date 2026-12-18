@@ -3,41 +3,98 @@
     ViewData["Title"] = "Veteriner Hekimler";
 }
 
-<div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2>Veteriner Hekimler</h2>
-        <a asp-action="VeterinerEkle" class="btn btn-success">+ Yeni Veteriner Ekle</a>
+<div class="page-wrapper animate-fade-in-up">
+    <div class="mb-4">
+        <h2 class="fw-bold mb-1"><i class="bi bi-person-badge text-primary me-2"></i>Veteriner Hekimler</h2>
+        <p class="text-muted mb-0">Veteriner hekimleri ve uzmanlık alanlarını yönetin</p>
     </div>
 
-    <table class="table table-bordered table-striped">
-        <thead class="table-dark">
-            <tr>
-                <th>Ad Soyad</th>
-                <th>E-Posta (Giriş)</th>
-                <th>Uzmanlık</th>
-                <th>Mesai Saatleri</th>
-                <th>Verebildiği Hizmetler</th>
-                <th>İşlemler</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var vet in Model)
-            {
-                <tr>
-                    <td>@vet.AdSoyad</td>
-                    <td>@vet.ApplicationUser?.Email</td>
-                    <td>@vet.UzmanlikAlani</td>
-                    <td>@vet.MesaiBaslangic.ToString(@"hh\:mm") - @vet.MesaiBitis.ToString(@"hh\:mm")</td>
-                    <td>@string.Join(", ", vet.Hizmetler.Select(h => h.Ad))</td>
-                    <td>
-                        <a asp-action="VeterinerDuzenle" asp-route-id="@vet.Id" class="btn btn-sm btn-warning">Düzenle</a>
-                        <form asp-action="VeterinerSil" asp-route-id="@vet.Id" method="post" class="d-inline" onsubmit="return confirm('Hekimi silmek istediğinize emin misiniz?');">
-                            <button type="submit" class="btn btn-sm btn-danger">Sil</button>
-                        </form>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-    <a asp-action="Index" class="btn btn-secondary">Panele Dön</a>
+    <div class="row justify-content-between mb-4">
+        <div>
+            <a asp-action="VeterinerEkle" class="btn btn-primary">
+                <i class="bi bi-plus-circle me-1"></i>Yeni Veteriner Ekle
+            </a>
+        </div>
+        <div>
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1"></i>Panele Dön
+            </a>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="card border-0 shadow-sm">
+            <div class="card-body text-center py-5">
+                <div class="empty-state">
+                    <i class="bi bi-person-badge text-muted"></i>
+                    <h5>Henüz veteriner kaydı yok</h5>
+                    <p>Yeni bir veteriner ekleyerek başlayabilirsiniz.</p>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">Ad Soyad</th>
+                        <th>E-Posta (Giriş)</th>
+                        <th>Uzmanlık</th>
+                        <th>Mesai Saatleri</th>
+                        <th>Verebildiği Hizmetler</th>
+                        <th class="text-end pe-4">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var vet in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold">
+                                <i class="bi bi-person-badge-fill text-primary me-2"></i>@vet.AdSoyad
+                            </td>
+                            <td>
+                                <span class="text-truncate"><i class="bi bi-envelope me-1"></i>@vet.ApplicationUser?.Email</span>
+                            </td>
+                            <td>
+                                <span class="badge bg-info-light text-info">
+                                    <i class="bi bi-award me-1"></i>@vet.UzmanlikAlani
+                                </span>
+                            </td>
+                            <td>
+                                <small class="text-muted">
+                                    <i class="bi bi-clock me-1"></i>@vet.MesaiBaslangic.ToString(@"hh\:mm") - @vet.MesaiBitis.ToString(@"hh\:mm")
+                                </small>
+                            </td>
+                            <td>
+                                @if (vet.Hizmetler != null && vet.Hizmetler.Any())
+                                {
+                                    @foreach (var h in vet.Hizmetler)
+                                    {
+                                        <span class="badge bg-primary-light text-primary me-1 mb-1">@h.Ad</span>
+                                    }
+                                }
+                                else
+                                {
+                                    <span class="text-muted opacity-50 small">—</span>
+                                }
+                            </td>
+                            <td class="text-end pe-4">
+                                <a asp-action="VeterinerDuzenle" asp-route-id="@vet.Id" class="btn btn-sm btn-warning me-1">
+                                    <i class="bi bi-pencil-fill"></i>Düzenle
+                                </a>
+                                <form asp-action="VeterinerSil" asp-route-id="@vet.Id" method="post" class="d-inline" onsubmit="return confirm('Bu veteriner hekimi silmek istediğinize emin misiniz?');">
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        <i class="bi bi-trash-fill"></i> Sil
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
 </div>

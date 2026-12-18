@@ -2,78 +2,151 @@
 @using VetClinicSystem.Models
 @{
     ViewData["Title"] = "Veteriner Randevu Paneli";
+    var beklemede = Model.Count(r => r.Durum == RandevuDurumu.Bekliyor);
+    var onayli = Model.Count(r => r.Durum == RandevuDurumu.Onaylandi);
+    var bugun = Model.Count(r => r.RandevuTarihi.Date == DateTime.Today);
 }
 
-<div class="container mt-4">
-    <h2 class="mb-3">Veteriner Hekim Randevu Yönetimi</h2>
+<div class="page-wrapper animate-fade-in-up">
+    <div class="mb-4">
+        <h2 class="fw-bold mb-1"><i class="bi bi-person-badge-fill text-primary me-2"></i>Veteriner Hekim Randevu Yönetimi</h2>
+        <p class="text-muted mb-0">Gelen randevu taleplerini onaylayın, reddedin veya tamamlandı olarak işaretleyin</p>
+    </div>
 
-    @if (TempData["Basari"] != null)
+    <!-- Stats Row -->
+    <div class="row g-3 mb-4">
+        <div class="col-4">
+            <div class="stat-card">
+                <div class="stat-icon bg-warning-light text-warning mx-auto mb-2">
+                    <i class="bi bi-hourglass-split"></i>
+                </div>
+                <div class="stat-value">@beklemede</div>
+                <div class="stat-label">Bekleyen</div>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="stat-card">
+                <div class="stat-icon bg-success-light text-success mx-auto mb-2">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+                <div class="stat-value">@onayli</div>
+                <div class="stat-label">Onaylı</div>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="stat-card">
+                <div class="stat-icon bg-primary-light text-primary mx-auto mb-2">
+                    <i class="bi bi-calendar-day-fill"></i>
+                </div>
+                <div class="stat-value">@bugun</div>
+                <div class="stat-label">Bugünün Randevusu</div>
+            </div>
+        </div>
+    </div>
+
+    @if (!Model.Any())
     {
-        <div class="alert alert-success">@TempData["Basari"]</div>
+        <div class="card border-0 shadow-sm">
+            <div class="card-body text-center py-5">
+                <div class="empty-state">
+                    <i class="bi bi-calendar-x"></i>
+                    <h5>Henüz randevu talebi bulunmuyor</h5>
+                    <p>Üyeler randevu aldığında talepleri burada görünecektir.</p>
+                </div>
+            </div>
+        </div>
     }
-
-    <table class="table table-bordered table-striped">
-        <thead class="table-dark">
-            <tr>
-                <th>Tarih & Saat</th>
-                <th>Evcil Hayvan</th>
-                <th>Sahibi</th>
-                <th>Hizmet</th>
-                <th>Durum</th>
-                <th>İşlemler</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var r in Model)
-            {
-                <tr>
-                    <td>@r.RandevuTarihi.ToString("dd.MM.yyyy HH:mm") - @r.BitisTarihi.ToString("HH:mm")</td>
-                    <td>@r.EvcilHayvan?.Ad (@r.EvcilHayvan?.Tur)</td>
-                    <td>@r.EvcilHayvan?.Sahip?.AdSoyad</td>
-                    <td>@r.Hizmet?.Ad</td>
-                    <td>
-                        @if (r.Durum == RandevuDurumu.Bekliyor)
-                        {
-                            <span class="badge bg-warning text-dark">Bekliyor</span>
-                        }
-                        else if (r.Durum == RandevuDurumu.Onaylandi)
-                        {
-                            <span class="badge bg-success">Onaylandı</span>
-                        }
-                        else if (r.Durum == RandevuDurumu.Reddedildi)
-                        {
-                            <span class="badge bg-danger">Reddedildi</span>
-                        }
-                        else
-                        {
-                            <span class="badge bg-secondary">Tamamlandı</span>
-                        }
-                    </td>
-                    <td>
-                        @if (r.Durum == RandevuDurumu.Bekliyor)
-                        {
-                            <form asp-action="DurumGuncelle" method="post" class="d-inline">
-                                <input type="hidden" name="id" value="@r.Id" />
-                                <input type="hidden" name="yeniDurum" value="@RandevuDurumu.Onaylandi" />
-                                <button type="submit" class="btn btn-sm btn-success">Onayla</button>
-                            </form>
-                            <form asp-action="DurumGuncelle" method="post" class="d-inline">
-                                <input type="hidden" name="id" value="@r.Id" />
-                                <input type="hidden" name="yeniDurum" value="@RandevuDurumu.Reddedildi" />
-                                <button type="submit" class="btn btn-sm btn-danger">Reddet</button>
-                            </form>
-                        }
-                        else if (r.Durum == RandevuDurumu.Onaylandi)
-                        {
-                            <form asp-action="DurumGuncelle" method="post" class="d-inline">
-                                <input type="hidden" name="id" value="@r.Id" />
-                                <input type="hidden" name="yeniDurum" value="@RandevuDurumu.Tamamlandi" />
-                                <button type="submit" class="btn btn-sm btn-primary">Tamamlandı İşaretle</button>
-                            </form>
-                        }
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+    else
+    {
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-list-check text-primary me-2"></i>Randevu Listesi</h5>
+                <span class="badge bg-primary-light text-primary">@Model.Count() Randevu</span>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">Tarih & Saat</th>
+                                <th>Evcil Hayvan</th>
+                                <th>Sahibi</th>
+                                <th>Hizmet</th>
+                                <th>Durum</th>
+                                <th class="text-end pe-4">İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var r in Model)
+                            {
+                                <tr>
+                                    <td class="ps-4">
+                                        <div class="fw-bold">@r.RandevuTarihi.ToString("dd.MM.yyyy")</div>
+                                        <small class="text-muted"><i class="bi bi-clock me-1"></i>@r.RandevuTarihi.ToString("HH:mm") - @r.BitisTarihi.ToString("HH:mm")</small>
+                                    </td>
+                                    <td>
+                                        <span class="fw-bold text-primary"><i class="bi bi-heart-fill me-1"></i>@r.EvcilHayvan?.Ad</span>
+                                        <small class="d-block text-muted">@r.EvcilHayvan?.Tur</small>
+                                    </td>
+                                    <td>@r.EvcilHayvan?.Sahip?.AdSoyad</td>
+                                    <td><span class="badge bg-primary-light text-primary">@r.Hizmet?.Ad</span></td>
+                                    <td>
+                                        @if (r.Durum == RandevuDurumu.Bekliyor)
+                                        {
+                                            <span class="badge badge-bekliyor"><i class="bi bi-hourglass-split me-1"></i>Bekliyor</span>
+                                        }
+                                        else if (r.Durum == RandevuDurumu.Onaylandi)
+                                        {
+                                            <span class="badge badge-onaylandi"><i class="bi bi-check-circle-fill me-1"></i>Onaylandı</span>
+                                        }
+                                        else if (r.Durum == RandevuDurumu.Reddedildi)
+                                        {
+                                            <span class="badge badge-danger"><i class="bi bi-x-circle-fill me-1"></i>Reddedildi</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-success"><i class="bi bi-check-circle-fill me-1"></i>Tamamlandı</span>
+                                        }
+                                    </td>
+                                    <td class="text-end pe-4">
+                                        @if (r.Durum == RandevuDurumu.Bekliyor)
+                                        {
+                                            <form asp-action="DurumGuncelle" method="post" class="d-inline">
+                                                <input type="hidden" name="id" value="@r.Id" />
+                                                <input type="hidden" name="yeniDurum" value="@RandevuDurumu.Onaylandi" />
+                                                <button type="submit" class="btn btn-sm btn-success me-1" title="Onayla">
+                                                    <i class="bi bi-check-lg"></i> Onayla
+                                                </button>
+                                            </form>
+                                            <form asp-action="DurumGuncelle" method="post" class="d-inline">
+                                                <input type="hidden" name="id" value="@r.Id" />
+                                                <input type="hidden" name="yeniDurum" value="@RandevuDurumu.Reddedildi" />
+                                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Reddet">
+                                                    <i class="bi bi-x-lg"></i> Reddet
+                                                </button>
+                                            </form>
+                                        }
+                                        else if (r.Durum == RandevuDurumu.Onaylandi)
+                                        {
+                                            <form asp-action="DurumGuncelle" method="post" class="d-inline">
+                                                <input type="hidden" name="id" value="@r.Id" />
+                                                <input type="hidden" name="yeniDurum" value="@RandevuDurumu.Tamamlandi" />
+                                                <button type="submit" class="btn btn-sm btn-primary" title="Tamamlandı olarak işaretle">
+                                                    <i class="bi bi-check2-all"></i> Tamamlandı
+                                                </button>
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted opacity-50 small">—</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
 </div>

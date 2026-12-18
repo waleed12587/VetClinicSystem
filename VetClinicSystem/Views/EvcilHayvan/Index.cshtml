@@ -3,40 +3,76 @@
     ViewData["Title"] = "Evcil Hayvanlarım";
 }
 
-<div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2>Evcil Hayvanlarım</h2>
-        <a asp-action="Ekle" class="btn btn-success">+ Yeni Evcil Hayvan Ekle</a>
+<div class="page-wrapper animate-fade-in-up">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+        <div>
+            <h2 class="fw-bold mb-1">Evcil Hayvanlarım</h2>
+            <p class="text-muted mb-0">Evcil dostlarınızı yönetin, aşı takvimlerini ve randevularını takip edin</p>
+        </div>
+        <a asp-action="Ekle" class="btn btn-primary">
+            <i class="bi bi-plus-circle-fill me-2"></i>Yeni Evcil Hayvan Ekle
+        </a>
     </div>
 
     @if (!Model.Any())
     {
-        <div class="alert alert-info">Henüz kayıtlı bir evcil hayvanınız bulunmuyor.</div>
+        <div class="card border-0 shadow-sm">
+            <div class="card-body text-center py-5">
+                <div class="empty-state">
+                    <i class="bi bi-heart"></i>
+                    <h5>Henüz kayıtlı evcil hayvanınız yok</h5>
+                    <p>İlk evcil dostunuzu ekleyerek aşı takibi, randevu alma ve sağlık geçmişi özelliklerinden yararlanmaya başlayın.</p>
+                    <a asp-action="Ekle" class="btn btn-primary mt-2">
+                        <i class="bi bi-plus-circle-fill me-2"></i>İlk Hayvanımı Ekle
+                    </a>
+                </div>
+            </div>
+        </div>
     }
     else
     {
         <div class="row g-4">
             @foreach (var hayvan in Model)
             {
-                <div class="col-md-4">
+                <div class="col-md-6 col-lg-4">
                     <div class="card h-100 shadow-sm">
                         @if (!string.IsNullOrEmpty(hayvan.FotografYolu))
                         {
                             <img src="@hayvan.FotografYolu" class="card-img-top" style="height: 200px; object-fit: cover;" alt="@hayvan.Ad" />
                         }
-                        <div class="card-body">
-                            <h5 class="card-title">@hayvan.Ad</h5>
-                            <p class="card-text mb-1"><strong>Tür / Irk:</strong> @hayvan.Tur - @hayvan.Irk</p>
-                            <p class="card-text mb-1"><strong>Doğum Tarihi:</strong> @hayvan.DogumTarihi.ToShortDateString()</p>
-                            <p class="card-text mb-2"><strong>Kilo:</strong> @hayvan.Kilo kg</p>
-                            <span class="badge bg-primary">Kayıtlı Aşı: @hayvan.AsiKayitlari.Count</span>
+                        else
+                        {
+                            <div class="card-img-top bg-primary-bg d-flex align-items-center justify-content-center" style="height: 200px;">
+                                <i class="bi bi-heart-fill text-primary" style="font-size: 4rem; opacity: 0.3;"></i>
+                            </div>
+                        }
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h5 class="card-title mb-0">@hayvan.Ad</h5>
+                                <span class="badge bg-primary-light text-primary">@hayvan.Tur</span>
+                            </div>
+                            <p class="card-text text-muted mb-1"><strong>Irk:</strong> @hayvan.Irk</p>
+                            <p class="card-text text-muted mb-1"><strong>Doğum:</strong> @hayvan.DogumTarihi.ToString("dd.MM.yyyy")</p>
+                            <p class="card-text text-muted mb-2"><strong>Kilo:</strong> @hayvan.Kilo kg</p>
+                            <div class="d-flex gap-2 mt-auto">
+                                <span class="badge badge-onaylandi"><i class="bi bi-heart-pulse-fill me-1"></i>@hayvan.AsiKayitlari.Count Aşı</span>
+                                <span class="badge badge-bekliyor"><i class="bi bi-calendar-check-fill me-1"></i>@hayvan.Randevular.Count Randevu</span>
+                            </div>
                         </div>
-                        <div class="card-footer d-flex justify-content-between">
-                            <a asp-action="Detay" asp-route-id="@hayvan.Id" class="btn btn-sm btn-info text-white">Aşılar & Detay</a>
-                            <a asp-action="Duzenle" asp-route-id="@hayvan.Id" class="btn btn-sm btn-warning">Düzenle</a>
-                            <form asp-action="Sil" asp-route-id="@hayvan.Id" method="post" class="d-inline" onsubmit="return confirm('Silmek istediğinize emin misiniz?');">
-                                <button type="submit" class="btn btn-sm btn-danger">Sil</button>
-                            </form>
+                        <div class="card-footer bg-transparent border-top d-flex justify-content-between">
+                            <a asp-action="Detay" asp-route-id="@hayvan.Id" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-eye-fill me-1"></i>Detay & Aşılar
+                            </a>
+                            <div class="d-flex gap-1">
+                                <a asp-action="Duzenle" asp-route-id="@hayvan.Id" class="btn btn-sm btn-outline-secondary" title="Düzenle">
+                                    <i class="bi bi-pencil-fill"></i>
+                                </a>
+                                <form asp-action="Sil" asp-route-id="@hayvan.Id" method="post" class="d-inline" onsubmit="return confirm('Bu evcil hayvanı silmek istediğinize emin misiniz? Bu işlem geri alınamaz.');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Sil">
+                                        <i class="bi bi-trash-fill"></i>
+                                    </button>
+                                </form>
+                            </div>
                         </div>
                     </div>
                 </div>
